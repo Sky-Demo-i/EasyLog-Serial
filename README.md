@@ -1,14 +1,20 @@
 # EasyLog Serial
 
-EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.16**
+EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.26**
 
-[下载最新版](https://gitee.com/sky_demo_lu/EasyLog-Serial/releases/tag/v0.4.16) ·
+[本地便携包 v0.4.26](release/EasyLog-Serial-0.4.26-portable.zip) ·
+[Gitee 已发布版本](https://gitee.com/sky_demo_lu/EasyLog-Serial/releases) ·
 [GitHub 备用](https://github.com/Sky-Demo-i/EasyLog-Serial/releases/latest) ·
 [问题反馈](https://github.com/Sky-Demo-i/EasyLog-Serial/issues)
 
 <img src="docs/feature-overview.png" width="760" alt="EasyLog Serial 三个核心动作" />
 
 ## 实际界面
+
+- 在「小工具」菜单切换亮色或暗色，两套主题共用布局。日志区、发送区及快捷指令区的分隔线仍可拖动。
+- 菜单、连接栏和快捷指令区保留紧凑行高，在窗口两侧和操作之间留出横向间距。
+- 窗口底栏依次显示连接状态、RX、TX、行数、待发送字节数和自动保存状态。实时接收速率显示在菜单栏右侧。
+- 在「帮助 → 检查更新」手动检查版本。
 
 <img src="docs/screenshot-main.png" width="920" alt="EasyLog Serial 实际界面" />
 
