@@ -1,8 +1,8 @@
 # EasyLog Serial
 
-EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.26**
+EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.27**
 
-[本地便携包 v0.4.26](release/EasyLog-Serial-0.4.26-portable.zip) ·
+[本地便携包 v0.4.27](release/EasyLog-Serial-0.4.27-portable.zip) ·
 [Gitee 已发布版本](https://gitee.com/sky_demo_lu/EasyLog-Serial/releases) ·
 [GitHub 备用](https://github.com/Sky-Demo-i/EasyLog-Serial/releases/latest) ·
 [问题反馈](https://github.com/Sky-Demo-i/EasyLog-Serial/issues)
@@ -14,7 +14,7 @@ EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.26**
 - 在「小工具」菜单切换亮色或暗色，两套主题共用布局。日志区、发送区及快捷指令区的分隔线仍可拖动。
 - 菜单、连接栏和快捷指令区保留紧凑行高，在窗口两侧和操作之间留出横向间距。
 - 窗口底栏依次显示连接状态、RX、TX、行数、待发送字节数和自动保存状态。实时接收速率显示在菜单栏右侧。
-- 在「帮助 → 检查更新」手动检查版本。
+- 启动时在后台检查版本，也可通过「帮助 → 检查更新」手动检查。
 
 <img src="docs/screenshot-main.png" width="920" alt="EasyLog Serial 实际界面" />
 
@@ -25,7 +25,9 @@ EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.26**
 - EasyLog / 原始模式自由切换，原始模式保留 ANSI
 - 级别、Tag、关键字过滤，关键字命中整行着色
 - `Ctrl+F` 接收框内搜索，高亮命中并直接跳转
-- `Ctrl+A` 全选、`Ctrl+C` 复制，右键复制选中/全部/清除
+- 接收过程中可直接拖选文字，按 `Ctrl+C` 或右键「复制选中」。选区固定期间仍会收发数据，按 `Esc` 退出选区，点击「继续跟随」回到最新日志
+- 在日志区按 `Ctrl+A` 或右键「全选日志」，再按 `Ctrl+C` 可复制全选时的全部日志。要包含之后到达的新日志，右键选择「复制全部日志」
+- 复制全部和手动保存包含尚未换行的末行、被过滤或移出视图的历史行。复制时空字符 `0x00` 显示为 `\x00`，防止粘贴提前结束
 - 时间 / 向 / 级 / Tag / 函数 / 行 / TICK 列宽可拖动
 
 ### 串口与 TCP
@@ -43,7 +45,8 @@ EasyLogger 配套的 Windows 串口工作台 · **lyg** · **v0.4.26**
 
 ### 保存与查看
 
-- 手动保存带完整时间戳和收发方向的 `.txt`
+- 手动保存带完整时间戳和收发方向的 `.txt`，与复制全部一样，无需开启自动保存
+- 日志超过 22,000 行后，显示、搜索和过滤仅保留最近约 20,000 行。底栏显示视图行数与总行数。清空、切换编码或显示模式、打开其他文件及退出会释放原会话历史，长时间采集请开启自动保存
 - 自动保存只写时间戳 `.log`，一个启用周期一个主文件，断开重连继续追加
 - 自动保存大小可选“不限”，一直叠加不分段；有限大小仅在单文件超过上限时续写同周期编号文件
 - 打开已保存的 `.log` / `.jsonl` 文件，直接搜索和查看，不进入回放
